@@ -359,3 +359,9 @@ footer nav a:hover { color: #fff; }
 @media (max-width: 900px) { .app-sec { grid-template-columns: minmax(0, 1fr); gap: 20px; } }
 .app-jump .pill { border: 1px solid var(--line); }
 .app-panels > .btn { margin-top: 8px; }
+
+/* WhatsApp chat button */
+.wa-btn { position: fixed; right: 18px; bottom: 18px; z-index: 50; display: inline-flex; align-items: center; gap: 8px; height: 52px; padding: 0 18px 0 14px; border-radius: 999px; background: #25d366; color: #0b0b0d; font-weight: 700; font-size: 15px; text-decoration: none; box-shadow: 0 10px 30px rgba(0,0,0,.45); }
+.wa-btn[hidden] { display: none; }
+.wa-btn svg { width: 26px; height: 26px; }
+@media (max-width: 600px) { .wa-btn span { display: none; } .wa-btn { padding: 0; width: 56px; justify-content: center; } }
