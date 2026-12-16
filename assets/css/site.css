@@ -309,13 +309,16 @@ footer nav a:hover { color: #fff; }
 .hfig { margin: 0; display: flex; flex-direction: column; gap: 10px; }
 .hfig svg { width: 100%; height: auto; border-radius: 16px; border: 1px solid var(--line); display: block; }
 .hfig figcaption { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 14px; color: var(--text-2); }
+.hf-glow, .hf-wall, .hf-led, .hf-cone { fill: #ff8a00; }
 .hf-glow { opacity: 0; transition: opacity 1.6s ease .3s; }
-.hf-cone { transform-box: fill-box; transform-origin: 50% 100%; transform: scaleY(0); transition: transform 1s ease; }
+.hf-cone { fill-opacity: .45; transform-box: fill-box; transition: transform 1s ease; }
+.hf-cone.up { transform-origin: 50% 100%; transform: scaleY(0); }
+.hf-cone.side { transform-origin: 0% 55%; transform: scaleX(0); }
 .holders.in .hf-cone { transform: none; }
-.holders.in .hfig:first-child .hf-glow { opacity: .7; }
+.holders.in .hfig:first-child .hf-glow { opacity: .55; }
 .holders.in .hfig:last-child .hf-glow { opacity: .95; }
-.holders.in .hf-glow { animation: hfcol 9s linear 2s infinite; }
-@keyframes hfcol { 0%, 100% { fill: #00d4ff; } 33% { fill: #ff3d7f; } 66% { fill: #ff8a00; } }
+.holders.in .hf-glow, .holders.in .hf-wall, .holders.in .hf-led, .holders.in .hf-cone { animation: hfcol 9s linear 2s infinite; }
+@keyframes hfcol { 0%, 100% { fill: #ff8a00; } 33% { fill: #ff3d7f; } 66% { fill: #8a5cff; } }
 @media (max-width: 900px) { .holders { grid-template-columns: minmax(0, 1fr); } }
 
 /* ---- in the box ---- */
@@ -327,3 +330,7 @@ footer nav a:hover { color: #fff; }
 .boxanim.in .bx-item { opacity: 1; transform: translate(var(--tx), var(--ty)) scale(1); transition-delay: calc(var(--d) + .6s); }
 .bx-flap { transform-box: fill-box; transform-origin: 50% 100%; transform: scaleY(-1); transition: transform .6s ease; }
 .boxanim.in .bx-flap { transform: none; }
+
+/* buy photo */
+.kitphoto { max-width: 440px; margin-inline: auto; width: 100%; border-radius: 26px; overflow: hidden; box-shadow: 0 0 0 1px #2c2c33, 0 40px 120px rgba(110,60,255,.3); background: #000; }
+.kitphoto img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }

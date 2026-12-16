@@ -328,44 +328,45 @@
       </div>
       <div class="holders-figs">
         <figure class="hfig">
-          <svg viewBox="0 0 300 420" role="img" aria-label="Strip stuck flat: a small, dim glow hidden behind the screen">
+          <svg viewBox="0 0 300 420" role="img" aria-label="Strip stuck flat: the LEDs point straight at the wall behind the screen, so only a thin, dim glow shows around it">
+            <defs>
+              <filter id="hfBlurS" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="9"/></filter>
+              <filter id="hfBlurL" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="30"/></filter>
+            </defs>
             <rect width="300" height="420" fill="#0c0c10"/>
-            <rect class="hf-glow" x="84" y="104" width="132" height="92" rx="10" fill="#00d4ff" filter="url(#hfBlurS)"/>
+            <rect class="hf-glow" x="66" y="96" width="168" height="104" rx="10" filter="url(#hfBlurS)"/>
             <rect x="60" y="90" width="180" height="116" rx="6" fill="#060608" stroke="#2a2a30" stroke-width="2"/>
             <path d="M150 206 v26 M126 236 h48" stroke="#2a2a30" stroke-width="6" stroke-linecap="round"/>
             <g transform="translate(0 280)">
+              <rect class="hf-wall" x="186" y="17" width="52" height="6" rx="3" opacity=".8"/>
               <line x1="20" y1="20" x2="280" y2="20" stroke="#3a3a44" stroke-width="3"/>
               <text x="24" y="12" fill="#6b6b75" font-size="12" font-family="Bai Jamjuree, sans-serif">wall</text>
-              <path class="hf-cone" d="M212 84 L188 22 L236 22 Z" fill="url(#hfCone)"/>
+              <path class="hf-cone up" d="M212 84 L188 22 L236 22 Z"/>
               <rect x="60" y="88" width="180" height="12" rx="3" fill="#26262c"/>
-              <rect x="205" y="82" width="14" height="6" rx="1.5" fill="#00d4ff"/>
+              <rect class="hf-led" x="205" y="82" width="14" height="6" rx="1.5"/>
               <text x="150" y="124" fill="#9a9aa3" font-size="12" font-family="Bai Jamjuree, sans-serif" text-anchor="middle">seen from above</text>
             </g>
           </svg>
           <figcaption><span class="state off-s">Stuck flat</span> Light hides behind the screen</figcaption>
         </figure>
         <figure class="hfig">
-          <svg viewBox="0 0 300 420" role="img" aria-label="Strip in the holders: a wide, bright glow all around the screen">
-            <defs>
-              <filter id="hfBlurS" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="14"/></filter>
-              <filter id="hfBlurL" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="30"/></filter>
-              <linearGradient id="hfCone" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#00d4ff" stop-opacity=".9"/><stop offset="1" stop-color="#00d4ff" stop-opacity=".08"/></linearGradient>
-            </defs>
+          <svg viewBox="0 0 300 420" role="img" aria-label="Strip in the holders: the holder turns the LEDs outward, so the light fans out past the edge of the screen and lights a wide area of the wall all around it">
             <rect width="300" height="420" fill="#0c0c10"/>
-            <rect class="hf-glow" x="22" y="34" width="256" height="228" rx="40" fill="#00d4ff" filter="url(#hfBlurL)"/>
+            <rect class="hf-glow" x="22" y="34" width="256" height="228" rx="40" filter="url(#hfBlurL)"/>
             <rect x="60" y="90" width="180" height="116" rx="6" fill="#060608" stroke="#2a2a30" stroke-width="2"/>
             <path d="M150 206 v26 M126 236 h48" stroke="#2a2a30" stroke-width="6" stroke-linecap="round"/>
-            <g transform="translate(0 280)">
-              <line x1="20" y1="20" x2="280" y2="20" stroke="#3a3a44" stroke-width="3"/>
-              <text x="24" y="12" fill="#6b6b75" font-size="12" font-family="Bai Jamjuree, sans-serif">wall</text>
-              <path class="hf-cone" d="M236 80 L214 22 L296 22 Z" fill="url(#hfCone)"/>
-              <rect x="60" y="88" width="180" height="12" rx="3" fill="#26262c"/>
-              <path d="M224 88 l16 -16 l8 0 l0 16 z" fill="#3ddc84"/>
-              <rect x="230" y="73" width="14" height="6" rx="1.5" fill="#00d4ff" transform="rotate(-45 237 76)"/>
-              <text x="150" y="124" fill="#9a9aa3" font-size="12" font-family="Bai Jamjuree, sans-serif" text-anchor="middle">seen from above</text>
+            <g transform="translate(-34 280)">
+              <rect class="hf-wall" x="214" y="16" width="120" height="8" rx="4" opacity=".9"/>
+              <line x1="54" y1="20" x2="314" y2="20" stroke="#3a3a44" stroke-width="3"/>
+              <text x="58" y="12" fill="#6b6b75" font-size="12" font-family="Bai Jamjuree, sans-serif">wall</text>
+              <path class="hf-cone side" d="M250 82 L300 20 L334 20 L334 132 Z"/>
+              <rect x="64" y="88" width="180" height="12" rx="3" fill="#26262c"/>
+              <path d="M232 88 L244 74 L250 74 L250 100 L244 100 Z" fill="#3ddc84"/>
+              <rect class="hf-led" x="248" y="76" width="5" height="14" rx="1.5"/>
+              <text x="184" y="124" fill="#9a9aa3" font-size="12" font-family="Bai Jamjuree, sans-serif" text-anchor="middle">seen from above</text>
             </g>
           </svg>
-          <figcaption><span class="state on-s">In the holders</span> Brighter and wider, all around</figcaption>
+          <figcaption><span class="state on-s">In the holders</span> Light fans out past the edge: brighter and wider</figcaption>
         </figure>
       </div>
     </div>
@@ -380,7 +381,7 @@
       <p class="eyebrow">In the box</p>
       <h2 style="margin-top:14px">Everything you need.</h2>
       <div class="boxanim" id="boxAnim">
-        <svg viewBox="0 0 520 380" role="img" aria-label="Animation: a box opens and the parts come out: the LED strip with the controller already connected, 2 corner holders, 3 straight holders, a USB-C cable and a setup card">
+        <svg viewBox="0 0 520 380" role="img" aria-label="Animation: a box opens and the parts come out: the LED strip, the controller, 2 corner holders, 3 straight holders and a USB-C cable">
           <defs>
             <linearGradient id="bxStrip" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff3d7f"/><stop offset=".5" stop-color="#ff8a00"/><stop offset="1" stop-color="#7b5cff"/></linearGradient>
           </defs>
@@ -389,9 +390,8 @@
             <g transform="translate(250 290)">
               <circle r="34" fill="none" stroke="url(#bxStrip)" stroke-width="7" stroke-dasharray="3 6"/>
               <circle r="22" fill="none" stroke="url(#bxStrip)" stroke-width="7" stroke-dasharray="3 6" opacity=".8"/>
-              <rect x="30" y="18" width="24" height="18" rx="4" fill="#fff"/>
             </g>
-            <text x="250" y="352" class="bx-t">Strip + controller</text>
+            <text x="250" y="346" class="bx-t">LED strip, 1 m</text>
           </g>
           <g class="bx-item" style="--d:.25s;--tx:0px;--ty:-180px">
             <g transform="translate(250 290)" fill="#3ddc84">
@@ -414,10 +414,11 @@
           </g>
           <g class="bx-item" style="--d:1s;--tx:175px;--ty:-30px">
             <g transform="translate(250 290)">
-              <rect x="-22" y="-28" width="44" height="54" rx="5" fill="#f4f1ea"/>
-              <g fill="#111"><rect x="-14" y="-20" width="10" height="10"/><rect x="4" y="-20" width="10" height="10"/><rect x="-14" y="-2" width="10" height="10"/><rect x="2" y="0" width="4" height="4"/><rect x="8" y="4" width="6" height="4"/><rect x="4" y="10" width="10" height="4"/></g>
+              <rect x="-22" y="-16" width="44" height="32" rx="7" fill="#fff"/>
+              <rect x="-28" y="-6" width="6" height="12" rx="1.5" fill="#bbb"/>
+              <rect x="20" y="-4" width="6" height="8" rx="2" fill="#888"/>
             </g>
-            <text x="250" y="336" class="bx-t">Setup card (QR)</text>
+            <text x="250" y="330" class="bx-t">Controller</text>
           </g>
           <!-- the box -->
           <g class="bx-box">
@@ -430,11 +431,11 @@
         </svg>
       </div>
       <ul class="box-list">
-        <li>LED strip, 1 m, 60 LEDs, already plugged into the controller <b>1</b></li>
+        <li>LED strip, 1 m, 60 LEDs <b>1</b></li>
+        <li>Controller (the strip comes plugged into it) <b>1</b></li>
         <li>Corner holders <b>2</b></li>
         <li>Straight holders <b>3</b></li>
         <li>USB-C cable [CONFIRM] <b>1</b></li>
-        <li>Card with a QR code to the <a href="setup.html">setup guide</a> <b>1</b></li>
       </ul>
       <p class="muted" style="margin-top:12px">Holders and controller come with tape already on: just peel and stick.</p>
     </div>
@@ -457,7 +458,7 @@
 <!-- BUY -->
 <section id="buy" class="pad" style="background:var(--bg-2)">
   <div class="wrap buy">
-    <div class="phone rv" style="max-width:360px;margin-inline:auto">
+    <div class="kitphoto rv">
       <picture><source srcset="assets/img/kit-photo.webp" type="image/webp"><img src="assets/img/kit-photo.jpg" width="515" height="780" alt="Halo Sync lighting the wall blue and pink behind a monitor" loading="lazy"></picture>
     </div>
     <div class="buy-card rv">
