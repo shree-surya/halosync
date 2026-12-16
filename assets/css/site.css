@@ -350,3 +350,12 @@ footer nav a:hover { color: #fff; }
   #made .viewer { order: 2; margin-top: 20px; }
   #made .part-info { order: 3; }
 }
+
+/* app details page */
+.app-jump { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
+.app-sec { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 40px; align-items: start; padding-top: 64px; scroll-margin-top: 80px; }
+.app-sec h2 { font-size: clamp(26px, 3vw, 36px); margin: 0 0 10px; }
+.app-sec .feat { margin-top: 18px; }
+@media (max-width: 900px) { .app-sec { grid-template-columns: minmax(0, 1fr); gap: 20px; } }
+.app-jump .pill { border: 1px solid var(--line); }
+.app-panels > .btn { margin-top: 8px; }

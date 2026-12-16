@@ -45,15 +45,13 @@ if (renderer) {
   }
   let caseParts = null, caseOpen = 0, caseTarget = 0;
 
-  Promise.all(['corner', 'straight', 'base', 'lid', 'board'].map(load)).then(([gc, gs, gb, gl, gbd]) => {
-    [gc, gs, gb, gl, gbd].forEach((g) => g.computeVertexNormals());
+  Promise.all(['corner', 'straight', 'base', 'lid'].map(load)).then(([gc, gs, gb, gl]) => {
+    [gc, gs, gb, gl].forEach((g) => g.computeVertexNormals());
     groups.corner = wrap([new THREE.Mesh(gc, mat(0xe9eaee))]);
     groups.straight = wrap([new THREE.Mesh(gs, mat(0xe9eaee))]);
-    const base = new THREE.Mesh(gb, mat(0xe9eaee)), lid = new THREE.Mesh(gl, mat(0xff8a00, 0.45)), board = new THREE.Mesh(gbd, mat(0x1f4f9a, 0.4));
-    const usb = new THREE.Mesh(new THREE.BoxGeometry(9, 3, 3.2), mat(0xc9ccd2, 0.25));
-    usb.position.set(11.6, 26, 5.6); board.add(usb);
-    groups.case = wrap([base, lid, board]);
-    caseParts = { lid, board };
+    const base = new THREE.Mesh(gb, mat(0xe9eaee)), lid = new THREE.Mesh(gl, mat(0xff8a00, 0.45));
+    groups.case = wrap([base, lid]);
+    caseParts = { lid };
     show(current);
   }).catch(fail);
 
@@ -84,10 +82,9 @@ if (renderer) {
   function loop() {
     if (!visible) return;
     resize();
-    if (caseParts) {   // lid and board lift out of the tray (model z = up)
+    if (caseParts) {   // the lid lifts off the tray (model z = up)
       caseOpen += (caseTarget - caseOpen) * (reduced ? 1 : 0.12);
       caseParts.lid.position.z = 12 * caseOpen;
-      caseParts.board.position.z = 6 * caseOpen;
     }
     controls.update(); renderer.render(scene, camera);
     requestAnimationFrame(loop);
