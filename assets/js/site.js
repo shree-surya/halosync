@@ -287,7 +287,7 @@
     if (reduced) { on.controls = false; }
   }
 
-  var tabs = Array.prototype.slice.call(document.querySelectorAll('.app-tabs [role=tab]'));
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.app-tabs [data-tab]'));
   var img = document.getElementById('appImg');
   var names = { screen: 'Screen', music: 'Music', static: 'Colour', settings: 'Settings', setup: 'Setup' };
   tabs.forEach(function (b) {
@@ -341,9 +341,11 @@
     return { x: q*q*q*a.x + 3*q*q*p*b1.x + 3*q*p*p*b2.x + p*p*p*c.x, y: q*q*q*a.y + 3*q*q*p*b1.y + 3*q*p*p*b2.y + p*p*p*c.y };
   }
   function frame(s) {
-    var g = geo(), t = s;
+    var g = geo(), t = s, CYC = 9, again = s >= CYC;
+    s = s % CYC;   // loop the story so every step gets its turn
     ctx.clearRect(0, 0, W, H); ctx.fillStyle = '#0b0b0f'; ctx.fillRect(0, 0, W, H);
-    var phase = s < 1.5 ? 1 : s < 3.2 ? 2 : 3, ledOn = Math.max(0, Math.min(1, (s - 3.2) / 1.2));
+    var phase = s < 1.5 ? 1 : s < 3.2 ? 2 : 3;
+    var ledOn = s >= 3.2 ? Math.min(1, (s - 3.2) / 1.2) : again ? Math.max(0, 1 - s / 0.8) : 0;
     // wall glow
     ctx.save(); ctx.globalCompositeOperation = 'lighter';
     for (var i = 0; i < N; i++) {

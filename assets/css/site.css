@@ -334,3 +334,19 @@ footer nav a:hover { color: #fff; }
 /* buy photo */
 .kitphoto { max-width: 440px; margin-inline: auto; width: 100%; border-radius: 26px; overflow: hidden; box-shadow: 0 0 0 1px #2c2c33, 0 40px 120px rgba(110,60,255,.3); background: #000; }
 .kitphoto img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
+
+/* printed parts */
+.part-tabs { margin-top: 24px; }
+.part-info { margin-top: 20px; }
+.part-info p { color: var(--text-2); margin: 0 0 14px; }
+.part-info dl { display: grid; grid-template-columns: max-content 1fr; gap: 8px 20px; margin: 0 0 18px; font-size: 15px; }
+.part-info dt { color: var(--muted); }
+.part-info dd { margin: 0; }
+@media (max-width: 900px) { .build { grid-template-columns: minmax(0, 1fr); } .viewer { max-width: 460px; width: 100%; margin-inline: auto; } }
+@media (max-width: 900px) {
+  #made .build { gap: 0; }
+  #made .made-copy { display: contents; }
+  #made .made-copy > * { order: 1; }
+  #made .viewer { order: 2; margin-top: 20px; }
+  #made .part-info { order: 3; }
+}
