@@ -257,7 +257,7 @@
     var set = function (v) { ba.style.setProperty('--x', v + '%'); };
     range.addEventListener('input', function () { set(range.value); });
     on.addEventListener('loadedmetadata', function () {
-      if (on.videoHeight > on.videoWidth) ba.classList.add('portrait');
+      ba.classList.toggle('portrait', on.videoHeight > on.videoWidth);
     });
     // keep the two clips on the same frame
     on.addEventListener('timeupdate', function () {
@@ -305,4 +305,139 @@
     }, { rootMargin: '400px' });
     pio.observe(img);
   }
+})();
+
+/* ---------- how it works: PC -> USB -> controller -> LEDs -> wall ---------- */
+(function () {
+  var cv = document.getElementById('howCanvas'); if (!cv) return;
+  var cards = document.querySelectorAll('#howSteps [data-step]'), flow = document.getElementById('howSteps');
+  var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var ctx = cv.getContext('2d'), W = 960, H = 430, t0 = 0, running = false, raf = 0;
+  function size() {
+    var r = cv.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2);
+    cv.width = Math.round(r.width * d); cv.height = Math.round(r.height * d);
+    H = W * r.height / r.width;
+    ctx.setTransform(cv.width / W, 0, 0, cv.width / W, 0, 0);
+  }
+  // monitor geometry (screen-space)
+  function geo() {
+    var narrow = H > 480, sw = narrow ? 470 : 440, sh = sw * 9 / 16;
+    var sx = narrow ? 400 : 420, sy = (H - sh) / 2 - 20;
+    return { sx: sx, sy: sy, sw: sw, sh: sh, pc: { x: narrow ? 60 : 90, y: H / 2 - 40, w: 110, h: 190 } };
+  }
+  function hsl(h, s, l) { return 'hsl(' + (h % 360 + 360) % 360 + ',' + s + '%,' + l + '%)'; }
+  // the "picture": slow moving colour fields, sampled for LEDs
+  function pic(u, v, t) { return 200 + 140 * Math.sin(u * 3.1 + t * .6) + 80 * Math.cos(v * 2.3 - t * .4) + 60 * u; }
+  var N = 32;
+  function ledPos(g, i) {  // up the left, across top, down the right
+    var L = g.sh, T = g.sw, per = 2 * L + T, d = (i + .5) / N * per, o = 14;
+    if (d < L) return { x: g.sx - o, y: g.sy + g.sh - d, u: 0, v: 1 - d / L };
+    d -= L; if (d < T) return { x: g.sx + d, y: g.sy - o, u: d / T, v: 0 };
+    d -= T; return { x: g.sx + g.sw + o, y: g.sy + d, u: 1, v: d / L };
+  }
+  function cable(g, p) {  // cubic from PC to controller
+    var a = { x: g.pc.x + g.pc.w, y: g.pc.y + g.pc.h - 30 }, c = { x: g.sx + g.sw - 10, y: g.sy + g.sh + 46 };
+    var b1 = { x: a.x + 120, y: a.y + 90 }, b2 = { x: c.x - 160, y: c.y + 70 }, q = 1 - p;
+    return { x: q*q*q*a.x + 3*q*q*p*b1.x + 3*q*p*p*b2.x + p*p*p*c.x, y: q*q*q*a.y + 3*q*q*p*b1.y + 3*q*p*p*b2.y + p*p*p*c.y };
+  }
+  function frame(s) {
+    var g = geo(), t = s;
+    ctx.clearRect(0, 0, W, H); ctx.fillStyle = '#0b0b0f'; ctx.fillRect(0, 0, W, H);
+    var phase = s < 1.5 ? 1 : s < 3.2 ? 2 : 3, ledOn = Math.max(0, Math.min(1, (s - 3.2) / 1.2));
+    // wall glow
+    ctx.save(); ctx.globalCompositeOperation = 'lighter';
+    for (var i = 0; i < N; i++) {
+      var p = ledPos(g, i), on = ledOn * N > i ? 1 : 0; if (!on) continue;
+      var gx = p.x + (p.u - .5) * 90 * (p.v === 0 ? 0 : 1), gy = p.y - (p.v === 0 ? 50 : 0);
+      var rg = ctx.createRadialGradient(gx, gy, 0, gx, gy, 120), c = hsl(pic(p.u, p.v, t), 95, 55);
+      rg.addColorStop(0, c.replace('hsl', 'hsla').replace(')', ',.22)')); rg.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = rg; ctx.fillRect(gx - 120, gy - 120, 240, 240);
+    }
+    ctx.restore();
+    // PC tower
+    var pc = g.pc; ctx.fillStyle = '#1c1c22'; ctx.strokeStyle = '#3a3a44'; ctx.lineWidth = 2;
+    rr(pc.x, pc.y, pc.w, pc.h, 10); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#26262c'; for (var k = 0; k < 4; k++) ctx.fillRect(pc.x + 18, pc.y + 22 + k * 14, pc.w - 36, 6);
+    ctx.fillStyle = phase === 1 ? '#ff8a00' : '#3ddc84'; ctx.beginPath(); ctx.arc(pc.x + pc.w / 2, pc.y + pc.h - 40, 6, 0, 7); ctx.fill();
+    label('PC + Halo Sync app', pc.x + pc.w / 2, pc.y + pc.h + 28, phase === 1);
+    // cable
+    ctx.strokeStyle = '#55555f'; ctx.lineWidth = 4; ctx.beginPath();
+    for (var q = 0; q <= 40; q++) { var c1 = cable(g, q / 40); q ? ctx.lineTo(c1.x, c1.y) : ctx.moveTo(c1.x, c1.y); } ctx.stroke();
+    if (s > 1.5) for (var j = 0; j < 7; j++) {  // colour packets
+      var pp = ((s - 1.5) * .7 + j / 7) % 1, cp = cable(g, pp);
+      ctx.fillStyle = hsl(pic(j / 7, .5, t), 95, 60); ctx.beginPath(); ctx.arc(cp.x, cp.y, 6, 0, 7); ctx.fill();
+    }
+    // monitor
+    ctx.fillStyle = '#050506'; rr(g.sx - 10, g.sy - 10, g.sw + 20, g.sh + 20, 12); ctx.fill();
+    var img = ctx.createLinearGradient(g.sx, g.sy, g.sx + g.sw, g.sy + g.sh);
+    for (var z = 0; z <= 4; z++) img.addColorStop(z / 4, hsl(pic(z / 4, z / 4, t), 75, 45));
+    ctx.fillStyle = img; ctx.fillRect(g.sx, g.sy, g.sw, g.sh);
+    ctx.fillStyle = '#26262c'; ctx.fillRect(g.sx + g.sw / 2 - 8, g.sy + g.sh + 10, 16, 34); ctx.fillRect(g.sx + g.sw / 2 - 60, g.sy + g.sh + 42, 120, 8);
+    if (phase === 1) {  // sampling boxes at the edges
+      ctx.strokeStyle = 'rgba(255,255,255,' + (.5 + .4 * Math.sin(s * 8)) + ')'; ctx.lineWidth = 2; ctx.setLineDash([6, 5]);
+      ctx.strokeRect(g.sx + 6, g.sy + 6, 40, g.sh - 12); ctx.strokeRect(g.sx + 52, g.sy + 6, g.sw - 104, 34); ctx.strokeRect(g.sx + g.sw - 46, g.sy + 6, 40, g.sh - 12);
+      ctx.setLineDash([]);
+    }
+    // controller
+    var cc = cable(g, 1); ctx.fillStyle = '#fff'; rr(cc.x - 4, cc.y - 14, 34, 24, 5); ctx.fill();
+    label('controller', cc.x + 13, cc.y + 34, phase === 2);
+    // LEDs
+    for (var m = 0; m < N; m++) {
+      var lp = ledPos(g, m), lit = ledOn * N > m;
+      ctx.fillStyle = lit ? hsl(pic(lp.u, lp.v, t), 95, 60) : '#2a2a30';
+      ctx.beginPath(); ctx.arc(lp.x, lp.y, 5, 0, 7); ctx.fill();
+    }
+    label('LEDs light the wall', g.sx + g.sw / 2, g.sy - 42, phase === 3);
+    cards.forEach(function (c) { c.classList.toggle('lit', +c.dataset.step === phase); });
+  }
+  function rr(x, y, w, h, r) { ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x, y, w, h, r) : ctx.rect(x, y, w, h); }
+  function label(txt, x, y, hi) {
+    ctx.font = '600 17px "Bai Jamjuree", sans-serif'; ctx.textAlign = 'center';
+    ctx.fillStyle = hi ? '#ff8a00' : '#8a8a94'; ctx.fillText(txt, x, y);
+  }
+  function loop(now) { if (!running) return; frame((now - t0) / 1000); raf = requestAnimationFrame(loop); }
+  size(); addEventListener('resize', function () { size(); if (!running) frame(reduced ? 6 : 0); });
+  if (reduced || !('IntersectionObserver' in window)) { frame(6); return; }
+  frame(0);
+  new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (e.isIntersecting && !running) { running = true; flow && flow.classList.add('playing'); t0 = performance.now(); raf = requestAnimationFrame(loop); }
+      else if (!e.isIntersecting && running) { running = false; cancelAnimationFrame(raf); }
+    });
+  }, { threshold: .35 }).observe(cv);
+})();
+
+/* ---------- install timeline ---------- */
+(function () {
+  var svg = document.getElementById('installSvg'); if (!svg) return;
+  var steps = document.querySelectorAll('#installSteps li'), btn = document.getElementById('installReplay');
+  var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches, timers = [], seen = false;
+  function show(n) {
+    for (var i = 1; i <= 5; i++) svg.classList.toggle('s' + i, i <= n);
+    steps.forEach(function (li) { li.classList.toggle('on', +li.dataset.step === n); });
+  }
+  function play() {
+    timers.forEach(clearTimeout); timers = [];
+    svg.classList.add('reset'); show(0); svg.getBoundingClientRect(); svg.classList.remove('reset');
+    var at = [300, 1500, 2700, 3900, 5600];
+    at.forEach(function (ms, i) { timers.push(setTimeout(function () { show(i + 1); }, ms)); });
+    timers.push(setTimeout(play, 10500));  // loop
+  }
+  function stop() { timers.forEach(clearTimeout); timers = []; }
+  if (reduced || !('IntersectionObserver' in window)) { show(5); if (btn) btn.hidden = true; return; }
+  if (btn) btn.addEventListener('click', play);
+  steps.forEach(function (li) { li.addEventListener('click', function () { stop(); show(+li.dataset.step); }); });
+  new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { if (!seen || !timers.length) play(); seen = true; } else stop(); });
+  }, { threshold: .3 }).observe(svg);
+})();
+
+/* ---------- holders + box: play when in view ---------- */
+(function () {
+  var els = [document.getElementById('holders'), document.getElementById('boxAnim')].filter(Boolean);
+  if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('in'); }); return; }
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: .35 });
+  els.forEach(function (e) { io.observe(e); });
 })();
