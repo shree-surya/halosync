@@ -289,7 +289,7 @@
 
   var tabs = Array.prototype.slice.call(document.querySelectorAll('.app-tabs [data-tab]'));
   var img = document.getElementById('appImg');
-  var names = { screen: 'Screen', music: 'Music', static: 'Colour', settings: 'Settings', setup: 'Setup' };
+  var names = { screen: 'Screen', music: 'Music', static: 'Static', settings: 'Settings', setup: 'Setup' };
   tabs.forEach(function (b) {
     b.addEventListener('click', function () {
       var k = b.getAttribute('data-tab');
