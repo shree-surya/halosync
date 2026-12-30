@@ -169,6 +169,9 @@ dl.specs dt { color: var(--muted); }
 .total { color: var(--text-2); }
 .pay-note { color: var(--muted); font-size: 14px; }
 .soon { display: none; color: var(--accent-2); font-size: 14px; }
+.paid { margin-top: 14px; padding: 14px 18px; border-radius: 14px; background: #0f2a1a; color: #b9f5cf; font-size: 15px; line-height: 1.5; }
+.paid[hidden] { display: none; }
+.paid a { color: #fff; }
 @media (max-width: 900px) { .buy { grid-template-columns: minmax(0, 1fr); } }
 
 /* reviews */

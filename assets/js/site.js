@@ -58,6 +58,13 @@
   });
   render();
 
+  // back from the Razorpay Payment Page ("redirect after payment" = https://halosync.in/?paid=1)
+  if (/[?&]paid=1\b/.test(location.search) && $('#paid')) {
+    $('#paid').hidden = false;
+    var bs = $('#buy');
+    if (bs) setTimeout(function () { bs.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' }); }, 300);
+  }
+
   // ---- reviews from reviews.json (section stays hidden while empty) ---------------------------
   if (window.fetch && $('#reviewList')) {
     fetch('reviews.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : []; }).then(function (list) {
