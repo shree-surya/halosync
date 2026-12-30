@@ -6,7 +6,7 @@
   var CONFIG = {
     price: 1499,
     // Razorpay Payment Page link, e.g. "https://rzp.io/l/halosync". Empty = "orders open soon".
-    buyUrl: '',
+    buyUrl: 'https://rzp.io/rzp/halosync',
     maxQty: 5
   };
 
@@ -54,7 +54,7 @@
   if (buy) buy.addEventListener('click', function (e) {
     if (!CONFIG.buyUrl) { e.preventDefault(); if (soon) soon.style.display = 'block'; return; }
     e.preventDefault();
-    window.location.href = CONFIG.buyUrl;   // quantity is chosen again on the Razorpay page
+    window.location.href = CONFIG.buyUrl;   // address (and quantity, if offered) on the Razorpay page
   });
   render();
 
