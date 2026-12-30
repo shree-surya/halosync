@@ -161,15 +161,19 @@
       <p class="lead">Free Windows app. It sits in the tray, starts with your PC and tells you when an update is ready.</p>
     </div>
     <div class="app-tabs rv" role="tablist" aria-label="App screens">
+      <button type="button" role="tab" aria-selected="false" data-tab="setup">Setup</button>
       <button type="button" role="tab" aria-selected="true" data-tab="screen">Screen</button>
       <button type="button" role="tab" aria-selected="false" data-tab="music">Music</button>
-      <button type="button" role="tab" aria-selected="false" data-tab="static">Colour</button>
+      <button type="button" role="tab" aria-selected="false" data-tab="static">Static</button>
       <button type="button" role="tab" aria-selected="false" data-tab="settings">Settings</button>
-      <button type="button" role="tab" aria-selected="false" data-tab="setup">Setup</button>
     </div>
     <div class="app-view rv">
       <div class="app-shot"><img id="appImg" src="assets/img/app/screen.webp" width="1560" height="1020" alt="The Screen tab of the Halo Sync app" loading="lazy"></div>
       <div class="app-panels">
+        <div class="app-panel" data-panel="setup" hidden>
+          <h3>Setup</h3>
+          <p>Three steps, about five minutes, once. The app finds the light over USB by itself.</p>
+        </div>
         <div class="app-panel" data-panel="screen">
           <h3>Screen sync</h3>
           <p>The light copies the colours at the edges of your screen, live. Pick Movie, Balanced or Game in one tap.</p>
@@ -179,16 +183,12 @@
           <p>Reacts to whatever your PC plays, with 9 effects from spectrum to beat pulse. No microphone.</p>
         </div>
         <div class="app-panel" data-panel="static" hidden>
-          <h3>Colour and mood</h3>
+          <h3>Static colour and mood</h3>
           <p>18 colours or any colour you pick, with calm effects like breathing, wave and candle.</p>
         </div>
         <div class="app-panel" data-panel="settings" hidden>
           <h3>Settings</h3>
           <p>Brightness, a night schedule, what the light does when your PC sleeps or turns off, and one-tap help on WhatsApp.</p>
-        </div>
-        <div class="app-panel" data-panel="setup" hidden>
-          <h3>Setup</h3>
-          <p>Three steps, about five minutes, once. The app finds the light over USB by itself.</p>
         </div>
         <a class="btn btn-ghost" href="/app" style="align-self:flex-start">Everything the app does</a>
       </div>
