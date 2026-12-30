@@ -58,11 +58,25 @@
   });
   render();
 
-  // back from the Razorpay Payment Page ("redirect after payment" = https://halosync.in/?paid=1)
-  if (/[?&]paid=1\b/.test(location.search) && $('#paid')) {
+  // back from the Razorpay Payment Page. Razorpay adds razorpay_payment_id (and friends) to the
+  // redirect URL; ?paid=1 is what the page setting asks for. Either one shows the thank-you box,
+  // then the address bar is cleaned back to halosync.in/#buy (refresh won't show it again).
+  var q = location.search;
+  if ((/[?&]paid=1\b/.test(q) || /[?&]razorpay_payment_id=/.test(q)) && $('#paid')) {
     $('#paid').hidden = false;
+    if (window.history && history.replaceState) history.replaceState(null, '', '/#buy');
     var bs = $('#buy');
     if (bs) setTimeout(function () { bs.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' }); }, 300);
+  }
+
+  // logo on the home page: scroll to the top and keep the address as plain halosync.in/
+  var home = $('#homeLink');
+  if (home && (location.pathname === '/' || /index\.html$/.test(location.pathname))) {
+    home.addEventListener('click', function (e) {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+      if (window.history && history.replaceState) history.replaceState(null, '', '/');
+    });
   }
 
   // ---- reviews from reviews.json (section stays hidden while empty) ---------------------------
